@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+</head>
+<nav class="nav-extended">
+    <div class="nav-content">
+      <ul class="tabs tabs-transparent">
+        <li class="tab"><a href="/">Inicio</a></li>
+        <li class="tab"><a href="/about">Acerca de</a></li>
+        <li class="tab"><a href="/contact">Contacto</a></li>
+        <li class="tab"><a href="/admin">Admin</a></li>
+        <li class="tab"><a href="/clubs">Clubs de Fútbol</a></li>
+      </ul>
+    </div>
+</nav>
+<body class="container">
+
+  <h3 class="center-align">Clubs de Fútbol</h3>
+
+  <form action="/clubs" method="POST" class="row">
+    <div class="input-field col s6">
+      <input type="text" name="nombre" required>
+      <label>Nombre del Club</label>
+    </div>
+    <div class="input-field col s6">
+      <input type="text" name="pais" required>
+      <label>País</label>
+    </div>
+    <div class="input-field col s6">
+      <input type="text" name="liga" required>
+      <label>Liga</label>
+    </div>
+    <div class="input-field col s3">
+      <input type="number" name="fundacion" required>
+      <label>Año de Fundación</label>
+    </div>
+    <div class="input-field col s3">
+      <input type="number" name="titulos" required>
+      <label>Títulos Ganados</label>
+    </div>
+    <button class="btn waves-effect waves-light" type="submit">Agregar</button>
+  </form>
+
+  <% if (clubs.length > 0) { %>
+    <table class="striped">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>País</th>
+          <th>Liga</th>
+          <th>Fundación</th>
+          <th>Títulos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% clubs.forEach(c => { %>
+          <tr>
+            <td><%= c.nombre %></td>
+            <td><%= c.pais %></td>
+            <td><%= c.liga %></td>
+            <td><%= c.fundacion %></td>
+            <td><%= c.titulos %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <p>No hay clubs registrados.</p>
+  <% } %>
+
+</body>
+</html>

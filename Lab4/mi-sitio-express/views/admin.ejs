@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+</head>
+<nav class="nav-extended">
+    <div class="nav-content">
+      <ul class="tabs tabs-transparent">
+        <li class="tab"><a href="/">Inicio</a></li>
+        <li class="tab"><a href="/about">Acerca de</a></li>
+        <li class="tab"><a href="/contact">Contacto</a></li>
+        <li class="tab"><a href="/admin">Admin</a></li>
+        <li class="tab"><a href="/clubs">Clubs de Fútbol</a></li>
+      </ul>
+    </div>
+</nav>
+<body class="container">
+  <h3 class="center-align">Mensajes recibidos</h3>
+  <a href="/contact" class="waves-effect waves-light btn">Ir al formulario</a>
+
+  <% if (messages.length === 0) { %>
+    <p>No hay mensajes aún.</p>
+  <% } else { %>
+    <ul class="collection">
+      <% messages.forEach(m => { %>
+        <li class="collection-item">
+          <strong><%= m.nombre %></strong> (<%= m.email %>)<br>
+          <em><%= m.mensaje %></em>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+</body>
+</html>
